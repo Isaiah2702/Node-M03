@@ -1,15 +1,9 @@
 const express = require('express');
 const morgan = require('morgan');
-const mongoose = require('mongoose');
 const blogRoutes = require('./routes/blogRoutes');
 
 // express app
 const app = express();
-
-// connect to mongodb & listen for requests
-app.listen(3000, () => {
-  console.log('Server running on port 3000');
-});
 
 // register view engine
 app.set('view engine', 'ejs');
@@ -38,4 +32,9 @@ app.use('/blogs', blogRoutes);
 // 404 page
 app.use((req, res) => {
   res.status(404).render('404', { title: '404' });
+});
+
+// start server
+app.listen(3000, () => {
+  console.log('Server running on port 3000');
 });
